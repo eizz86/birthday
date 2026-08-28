@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Letter To You | For My Love 💙</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            color: #2f6690;
+            overflow-x: hidden;
+        }
+
+        /* ================= ANIMATED SKY BACKGROUND ================= */
+
+        .sky-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            overflow: hidden;
+            background: linear-gradient(-45deg, #dff1fd, #eaf6ff, #fdeaf3, #e8f7ff);
+            background-size: 400% 400%;
+            animation: gradientShift 14s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .sparkle {
+            position: absolute;
+            font-size: 16px;
+            opacity: 0.7;
+            animation: twinkle ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* ================= CONFETTI ================= */
+
+        .confetti-piece {
+            position: fixed;
+            top: -20px;
+            z-index: 999;
+            border-radius: 2px;
+            pointer-events: none;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0.2;
+            }
+        }
+
+        /* ================= NAVBAR ================= */
+
+        nav {
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 8%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 3px 15px rgba(47, 102, 144, 0.1);
+        }
+
+        .logo {
+            font-family: 'Baloo 2', cursive;
+            font-size: 24px;
+            font-weight: 700;
+            color: #2f6690;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 26px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #4a86ab;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #2f6690;
+        }
+
+        nav ul li a.active {
+            color: #2f6690;
+            border-bottom: 2px solid #7fc7ec;
+            padding-bottom: 4px;
+        }
+
+        /* ================= LETTER PAGE ================= */
+
+        .letter-wrap {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 140px 20px 80px;
+            text-align: center;
+        }
+
+        .envelope {
+            width: 260px;
+            height: 180px;
+            background: #7fc7ec;
+            border-radius: 14px;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 20px 40px rgba(47, 102, 144, 0.25);
+            margin-bottom: 30px;
+            transition: transform 0.35s ease;
+            animation: floatEnvelope 3.5s ease-in-out infinite;
+        }
+
+        @keyframes floatEnvelope {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .envelope:hover {
+            transform: translateY(-14px) scale(1.03) !important;
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 130px solid transparent;
+            border-right: 130px solid transparent;
+            border-top: 90px solid #5db3dd;
+            transition: transform 0.4s ease;
+            transform-origin: top;
+        }
+
+        .envelope.open::before {
+            transform: rotateX(180deg);
+        }
+
+        .envelope .heart {
+            position: absolute;
+            top: 68%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 30px;
+            animation: heartBeat 1.6s ease-in-out infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.15); }
+        }
+
+        .envelope-hint {
+            font-size: 13px;
+            color: #5a9bc4;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 60px;
+            animation: bounceHint 1.8s ease-in-out infinite;
+        }
+
+        @keyframes bounceHint {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(4px); }
+        }
+
+        .letter-card {
+            max-width: 640px;
+            background: white;
+            border-radius: 24px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 45px rgba(47, 102, 144, 0.18);
+            text-align: left;
+            opacity: 0;
+            transform: translateY(30px) scale(0.95);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .letter-card.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .letter-card .to {
+            font-family: 'Baloo 2', cursive;
+            font-size: 26px;
+            color: #2f6690;
+            margin-bottom: 20px;
+        }
+
+        .letter-card p {
+            font-size: 15px;
+            line-height: 1.9;
+            color: #46688a;
+            margin-bottom: 16px;
+        }
+
+        .letter-card .sign {
+            font-family: 'Baloo 2', cursive;
+            font-size: 22px;
+            color: #ff9ebb;
+            margin-top: 20px;
+            text-align: right;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #2f6690;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        footer h3 {
+            font-family: 'Baloo 2', cursive;
+            font-size: 24px;
+        }
+
+        footer p {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-top: 6px;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 800px) {
+            nav { padding: 14px 6%; }
+            nav ul { gap: 14px; }
+            nav ul li a { font-size: 11px; }
+            .logo { font-size: 19px; }
+            .envelope { width: 220px; height: 150px; }
+            .letter-card { padding: 34px 24px; }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="sky-bg"></div>
+
+    <nav>
+        <div class="logo">For My Love 💙</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="letter.html" class="active">Love Letter</a></li>
+        </ul>
+    </nav>
+
+    <div class="letter-wrap">
+
+        <div class="envelope" id="envelope">
+            <div class="heart">💌</div>
+        </div>
+
+        <div class="envelope-hint" id="envelope-hint">
+            Tap the envelope to open your letter 👆
+        </div>
+
+        <div class="letter-card" id="letter-card">
+
+            <div class="to">To my Sayang, 💙</div>
+
+            <p>
+                Happy birthday to the person who makes my ordinary
+                days feel like something worth celebrating. I don't
+                say it enough, but I am so, so grateful that out of
+                everyone in this world, I get to love you.
+            </p>
+
+            <p>
+                Thank you for your patience on my messy days, for
+                laughing at my silly jokes, and for always making me
+                feel safe just by being you. You have this quiet way
+                of making everything feel okay, even when it isn't.
+            </p>
+
+            <p>
+                I hope this year brings you everything you've been
+                working so hard for, and I hope you know that whatever
+                happens, I plan on being right there next to you for
+                all of it. Today, tomorrow, and every birthday after
+                this one.
+            </p>
+
+            <p>
+                I don't just want today with you. I want forever, with
+                all the ordinary Tuesdays and big birthdays included.
+                Thank you for being mine.
+            </p>
+
+            <p>
+                Happy birthday, my love. I am so lucky to have you. 💙
+            </p>
+
+            <div class="sign">Yours always 🎈</div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <h3>Happy Birthday 🎈</h3>
+        <p>Made with love, just for you.</p>
+    </footer>
+
+    <script>
+
+        /* ================= SPARKLES ================= */
+
+        function buildSky() {
+            const sky = document.querySelector(".sky-bg");
+            if (!sky) return;
+
+            const sparkles = ["✨", "⭐", "✨", "⭐", "✨", "⭐", "✨", "⭐"];
+            sparkles.forEach(function (s, i) {
+                const el = document.createElement("div");
+                el.className = "sparkle";
+                el.textContent = s;
+                el.style.left = (Math.random() * 90 + 5) + "%";
+                el.style.top = (Math.random() * 90 + 5) + "%";
+                el.style.animationDuration = (2 + Math.random() * 2) + "s";
+                el.style.animationDelay = (Math.random() * 3) + "s";
+                sky.appendChild(el);
+            });
+        }
+
+        /* ================= CONFETTI BURST ================= */
+
+        function burstConfetti() {
+            const colors = ["#7fc7ec", "#ff9ebb", "#ffe08a", "#a8e6cf", "#c7b8ff"];
+
+            for (let i = 0; i < 60; i++) {
+                const piece = document.createElement("div");
+                piece.className = "confetti-piece";
+                piece.style.left = Math.random() * 100 + "vw";
+                piece.style.width = (6 + Math.random() * 6) + "px";
+                piece.style.height = (6 + Math.random() * 10) + "px";
+                piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDuration = (2.5 + Math.random() * 1.5) + "s";
+                document.body.appendChild(piece);
+
+                setTimeout(function () {
+                    piece.remove();
+                }, 4200);
+            }
+        }
+
+        /* ================= ENVELOPE OPEN ================= */
+
+        function setupEnvelope() {
+            const envelope = document.getElementById("envelope");
+            const letter = document.getElementById("letter-card");
+            const hint = document.getElementById("envelope-hint");
+
+            if (!envelope || !letter) return;
+
+            envelope.addEventListener("click", function () {
+                envelope.classList.add("open");
+                letter.classList.add("show");
+                if (hint) hint.style.display = "none";
+                envelope.style.animation = "none";
+                burstConfetti();
+
+                setTimeout(function () {
+                    letter.scrollIntoView({ behavior: "smooth", block: "center" });
+                }, 300);
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            buildSky();
+            setupEnvelope();
+        });
+
+    </script>
+
+</body>
+
+</html>
